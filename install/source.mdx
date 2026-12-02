@@ -9,8 +9,9 @@ sidebarTitle: "This guide is for installing a local development copy of Ghost fr
 
 Before getting started, you’ll need these global packages to be installed:
 
-* **A [supported version](/faq/node-versions/) of [Node.js](https://nodejs.org)** - Ideally installed via [nvm](https://github.com/creationix/nvm#install-script)
+* **A [supported version](/faq/node-versions/) of [Node.js](https://nodejs.org)** - Ideally installed via [nvm](https://github.com/creationix/nvm#install-script). The version Ghost uses for development is in the repository's `.nvmrc` file
 * **Docker (ie. [Docker Desktop](https://www.docker.com/products/docker-desktop/))** - to run the MySQL database and other services
+* **[Corepack](https://github.com/nodejs/corepack)** - Node.js 25 and later no longer bundle it, so you install it with npm during setup
 
 ***
 
@@ -51,6 +52,7 @@ git remote add origin git@github.com:<YourUsername>/Ghost.git
 
 ```bash
 # Only ever run this once
+npm install -g corepack
 corepack enable pnpm
 pnpm run setup
 ```
