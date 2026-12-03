@@ -259,6 +259,12 @@
                     ]
                   },
                   {
+                    "group": "Segments",
+                    "pages": [
+                      "admin-api/segments/overview"
+                    ]
+                  },
+                  {
                     "group": "Labels",
                     "pages": [
                       "admin-api/labels/overview"

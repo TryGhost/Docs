@@ -1,0 +1,360 @@
+---
+title: Overview
+description: The Admin API segments resource manages saved member filters, which can name the members to list or to send a post's email to.
+---
+
+Segments are saved member filters with a name, such as "VIP" for `label:vip`. Publishers can list a segment’s members in Ghost Admin, and send a post’s email to a segment, or to everyone but a segment. The segments resource manages the segments themselves: their names, filters, slugs, and order.
+
+A segment’s members aren’t stored: its filter is run each time it’s used, so a segment always holds the members who match it at that moment. To list them, filter the members endpoint by the segment, as described in [Filtering members by segment](#filtering-members-by-segment).
+
+Owners and Administrators can create, update, reorder, and delete segments. Super Editors, Editors, Authors, and integrations can list and read them. Contributors can’t access segments.
+
+### The segment object
+
+Whenever you fetch, create, or edit a segment, the API responds with an array of one or more segment objects under `segments`.
+
+```json
+// GET /admin/segments/
+{
+    "segments": [
+        {
+            "id": "6750a1c2e4b0a1001a2b3c4d",
+            "name": "VIP",
+            "slug": "vip",
+            "filter": "label:vip",
+            "created_at": "2026-12-01T10:15:00.000Z",
+            "updated_at": "2026-12-01T10:15:00.000Z"
+        },
+        {
+            "id": "6750a1d8e4b0a1001a2b3c4e",
+            "name": "Lapsed paid members",
+            "slug": "lapsed-paid-members",
+            "filter": "status:paid+last_seen_at:<'2026-09-01'",
+            "created_at": "2026-12-01T10:16:00.000Z",
+            "updated_at": "2026-12-02T08:30:00.000Z"
+        }
+    ]
+}
+```
+
+| Key             | Description                                                                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **id**          | Unique identifier for the segment                                                                                                                 |
+| **name**        | Name of the segment, as shown in Ghost Admin                                                                                                      |
+| **slug**        | How a members filter names the segment, as in `segment:vip`. Lowercase letters and digits, in words joined by single hyphens. Never changes, even when the segment is renamed |
+| **filter**      | The [NQL filter](/content-api/filtering) that selects the segment’s members                                                                       |
+| **created\_at** | Date and time the segment was created                                                                                                             |
+| **updated\_at** | Date and time the segment’s name or filter was last changed. The same as `created_at` until then                                                  |
+| **history**     | Who created and edited the segment. Only included when `?include=history` is requested. See [History](#history)                                    |
+| **usage**       | The posts whose emails are waiting to be sent to the segment. Only included when `?include=usage` is requested. See [Usage](#usage)               |
+
+### Parameters
+
+When retrieving segments from the Admin API, it’s possible to use the `include` parameter.
+
+Available **include** values:
+
+* `usage` - the posts whose emails are waiting to be sent to each segment
+* `history` - who created and edited the segment. Only available when retrieving a single segment
+
+Browse requests return every segment, in the order they’re shown in Ghost Admin. They aren’t paginated, and don’t take `filter`, `limit`, `page`, or `order`.
+
+### Retrieving a segment
+
+```js
+GET /admin/segments/{id}/
+```
+
+Returns a single segment by its id.
+
+### Creating a segment
+
+```js
+POST /admin/segments/
+```
+
+Only Owners and Administrators can make this request, through a staff session or their staff access token. Integrations can’t.
+
+Required fields: `name`, `filter`
+
+* `name` - name of the segment, up to 191 characters after surrounding whitespace is removed. Must be unique among the site’s segments, ignoring case
+* `filter` - a members filter, up to 65,535 bytes. Must be valid NQL and can’t name another segment. It isn’t checked against members’ fields
+* `slug` - optional. Lowercase letters and digits, in words joined by single hyphens, up to 191 characters. Must be unique among the site’s segments, and a filter must be able to read it without quotes, so a slug such as `2024` or `null` is refused
+
+```json
+// POST /admin/segments/
+{
+    "segments": [
+        {
+            "name": "VIP",
+            "filter": "label:vip"
+        }
+    ]
+}
+```
+
+A successful request returns a `201` response with the new segment, which is added to the end of the order.
+
+```json
+{
+    "segments": [
+        {
+            "id": "6750a1c2e4b0a1001a2b3c4d",
+            "name": "VIP",
+            "slug": "vip",
+            "filter": "label:vip",
+            "created_at": "2026-12-01T10:15:00.000Z",
+            "updated_at": "2026-12-01T10:15:00.000Z"
+        }
+    ]
+}
+```
+
+Without a `slug`, one is generated from the name, so `All paid` becomes `all-paid`. If that slug is already taken, a number is added, as in `all-paid-2`. A name that would generate a slug a filter can’t read, such as `2024`, gets `segment-` in front, as in `segment-2024`.
+
+The `id`, `created_at`, `updated_at`, `history`, and `usage` fields are set by Ghost, and are ignored when sent. Any other field is refused.
+
+### Updating a segment
+
+```js
+PUT /admin/segments/{id}/
+```
+
+Only Owners and Administrators can make this request, through a staff session or their staff access token. Integrations can’t.
+
+The `name` and `filter` of a segment can be updated, separately or together. Fields left out of the request are unchanged. The `slug` can’t be changed: a request can send the segment’s own slug, and any other is refused.
+
+```json
+// PUT /admin/segments/{id}/
+{
+    "segments": [
+        {
+            "filter": "label:vip+status:paid"
+        }
+    ]
+}
+```
+
+The response contains the updated segment:
+
+```json
+{
+    "segments": [
+        {
+            "id": "6750a1c2e4b0a1001a2b3c4d",
+            "name": "VIP",
+            "slug": "vip",
+            "filter": "label:vip+status:paid",
+            "created_at": "2026-12-01T10:15:00.000Z",
+            "updated_at": "2026-12-03T09:00:00.000Z"
+        }
+    ]
+}
+```
+
+A segment that a post’s email is waiting to be sent to can still be updated. The email goes to the segment as it is when the email is sent.
+
+### Reordering segments
+
+```js
+PUT /admin/segments/
+```
+
+Only Owners and Administrators can make this request, through a staff session or their staff access token. Integrations can’t.
+
+The request lists every segment’s id in the new order. A request that leaves out a segment, names a segment twice, or names a segment that doesn’t exist is refused, and nothing changes. The response contains every segment, in the new order. Reordering doesn’t change any segment’s `updated_at`.
+
+```json
+// PUT /admin/segments/
+{
+    "segments": [
+        { "id": "6750a1d8e4b0a1001a2b3c4e" },
+        { "id": "6750a1c2e4b0a1001a2b3c4d" }
+    ]
+}
+```
+
+```json
+{
+    "segments": [
+        {
+            "id": "6750a1d8e4b0a1001a2b3c4e",
+            "name": "Lapsed paid members",
+            "slug": "lapsed-paid-members",
+            "filter": "status:paid+last_seen_at:<'2026-09-01'",
+            "created_at": "2026-12-01T10:16:00.000Z",
+            "updated_at": "2026-12-02T08:30:00.000Z"
+        },
+        {
+            "id": "6750a1c2e4b0a1001a2b3c4d",
+            "name": "VIP",
+            "slug": "vip",
+            "filter": "label:vip+status:paid",
+            "created_at": "2026-12-01T10:15:00.000Z",
+            "updated_at": "2026-12-03T09:00:00.000Z"
+        }
+    ]
+}
+```
+
+### Deleting a segment
+
+```js
+DELETE /admin/segments/{id}/
+```
+
+Only Owners and Administrators can make this request, through a staff session or their staff access token. Integrations can’t.
+
+Delete requests have no payload in the request or response. Successful deletes return an empty `204` response.
+
+A segment that a post’s email is waiting to be sent to can’t be deleted. Unschedule the post or change its recipients first. The segment can be deleted once the email’s recipients have been prepared for sending.
+
+### History
+
+A request for a single segment with `?include=history` returns the segment’s history, newest first.
+
+```json
+// GET /admin/segments/{id}/?include=history
+{
+    "segments": [
+        {
+            "id": "6750a1d8e4b0a1001a2b3c4e",
+            "name": "Lapsed paid members",
+            "slug": "lapsed-paid-members",
+            "filter": "status:paid+last_seen_at:<'2026-09-01'",
+            "created_at": "2026-12-01T10:16:00.000Z",
+            "updated_at": "2026-12-02T08:30:00.000Z",
+            "history": [
+                {
+                    "id": "6751a0f1e4b0a1001a2b3c60",
+                    "event": "edited",
+                    "actor": {
+                        "id": "6750a0b4e4b0a1001a2b3c40",
+                        "name": "Jamie Larson"
+                    },
+                    "created_at": "2026-12-02T08:30:00.000Z"
+                },
+                {
+                    "id": "6750a1d8e4b0a1001a2b3c4f",
+                    "event": "added",
+                    "actor": {
+                        "id": "6750a0b4e4b0a1001a2b3c40",
+                        "name": "Jamie Larson"
+                    },
+                    "created_at": "2026-12-01T10:16:00.000Z"
+                }
+            ]
+        }
+    ]
+}
+```
+
+| Key             | Description                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------- |
+| **id**          | Unique identifier for the entry                                                                     |
+| **event**       | `added` or `edited`. A change of name and a change of filter are recorded as separate `edited` entries |
+| **actor**       | `{id, name}` of the staff user who made the change. `name` is `null` if the user has since been deleted |
+| **created\_at** | Date and time of the change                                                                         |
+
+Reordering isn’t recorded. Segments created by importing content have no `added` entry.
+
+### Usage
+
+A request with `?include=usage` returns, for each segment, the posts whose emails are waiting to be sent to the segment or to leave it out, soonest first. A scheduled post is listed, and so is a published post until its email’s recipients have been prepared for sending.
+
+```json
+// GET /admin/segments/?include=usage
+{
+    "segments": [
+        {
+            "id": "6750a1c2e4b0a1001a2b3c4d",
+            "name": "VIP",
+            "slug": "vip",
+            "filter": "label:vip",
+            "created_at": "2026-12-01T10:15:00.000Z",
+            "updated_at": "2026-12-01T10:15:00.000Z",
+            "usage": {
+                "posts": [
+                    {
+                        "id": "6751b2a0e4b0a1001a2b3c70",
+                        "title": "Our winter offer",
+                        "status": "scheduled",
+                        "published_at": "2026-12-10T09:00:00.000Z"
+                    }
+                ]
+            }
+        }
+    ]
+}
+```
+
+### Filtering members by segment
+
+A members filter can name a segment by its slug with the `segment` key. The members list, the members export, and the bulk member endpoints all accept it.
+
+* `segment:vip` - the segment’s members
+* `segment:-vip` - every member who isn’t in the segment
+* `segment:[vip,engaged]` - the members of any of the segments
+* `segment:[vip+engaged]` - the members of all of the segments
+* `segment:-[vip,engaged]` - every member who isn’t in any of the segments
+
+A segment combines with any other condition, as in `segment:vip+status:paid`. The slug needs no quotes, and its case doesn’t matter. A segment is named by its slug only, never by its id.
+
+```js
+// GET /admin/members/?filter=segment:vip%2Bstatus:paid
+```
+
+A filter that names a segment that doesn’t exist is refused with a `422` error, rather than ignored.
+
+### Sending a post to segments
+
+A post’s `email_segment` is a members filter, so it can name segments too, when the post is [sent by email](/admin-api/posts/sending-a-post):
+
+```json
+// PUT /admin/posts/{id}/?newsletter=weekly-newsletter&email_segment=segment%3Avip%2Bsegment%3A-lapsed-paid-members
+{
+    "posts": [
+        {
+            "updated_at": "2026-12-03T10:00:00.000Z",
+            "status": "published"
+        }
+    ]
+}
+```
+
+The email goes to the segment’s members who are subscribed to the newsletter and can receive email. Segments are read when the email is prepared for sending, so a scheduled post is sent to its segments as they are then. A post that names a segment that doesn’t exist can’t be published or scheduled.
+
+### Errors
+
+A request that breaks one of the rules above is refused with a `422` error. The error’s `property` names the field at fault, and for the rules specific to segments, its `code` says which rule refused the request:
+
+```json
+// POST /admin/segments/
+{
+    "errors": [
+        {
+            "message": "Validation error, cannot save segment.",
+            "context": "A segment with this name already exists",
+            "type": "ValidationError",
+            "details": null,
+            "property": "name",
+            "help": null,
+            "code": "SEGMENT_NAME_TAKEN",
+            "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+            "ghostErrorCode": null
+        }
+    ]
+}
+```
+
+| Code                          | Description                                                                         |
+| ----------------------------- | ----------------------------------------------------------------------------------- |
+| **SEGMENT\_NAME\_TAKEN**        | Another segment has the name                                                        |
+| **SEGMENT\_SLUG\_TAKEN**        | Another segment has the slug                                                        |
+| **SEGMENT\_SLUG\_UNUSABLE**     | A filter would read the slug as something else, such as a number or a date          |
+| **SEGMENT\_NO\_FREE\_SLUG**     | No unique slug could be generated from the name                                     |
+| **SEGMENT\_SLUG\_CHANGED**      | An update sent a slug other than the segment’s own                                  |
+| **SEGMENT\_ORDER\_OUT\_OF\_DATE** | A reorder left out a segment, named one twice, or named one that doesn’t exist     |
+| **SEGMENT\_IN\_USE**            | A delete named a segment that a post’s email is waiting to be sent to              |
+
+A request for a segment id that doesn’t exist returns a `404` error.
