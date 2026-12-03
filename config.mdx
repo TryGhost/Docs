@@ -103,6 +103,7 @@ There are a number of configuration options which are explained in detail in thi
 | `sodoSearch`        | Optional      | Relocate or remove the scripts for Sodo search                                                                                   |
 | `comments`          | Optional      | Relocate or remove the scripts for comments                                                                                      |
 | `members`           | Optional      | Change the maximum number of member custom fields                                                                                |
+| `updateCheck`       | Optional      | Turn off Ghost's check for new releases and security notices                                                                     |
 
 ### URL
 
@@ -998,3 +999,17 @@ By default, a site can have up to 100 member [custom fields](/admin-api/custom-f
 ```
 
 Setting it to `0` stops new custom fields from being created. A limit lower than the number of fields a site already has keeps the existing fields, but no more can be added until enough are deleted. If the value isn’t a whole number of 0 or more, Ghost uses the default.
+
+### Update check
+
+Ghost regularly contacts `https://updates.ghost.org` to check for new releases and security notices. Ghost shows these notices in Ghost Admin and can email important alerts to Owner and Administrator users. Update check is enabled by default.
+
+To turn off update check, set `enabled` to `false`:
+
+```json
+"updateCheck": {
+    "enabled": false
+}
+```
+
+When `enabled` is `false`, Ghost doesn't schedule the check and doesn't contact the update service.
