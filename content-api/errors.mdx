@@ -25,3 +25,35 @@ The `message` field is designed to provide clarity on what exactly has gone wron
 }
 ```
 </ResponseExample>
+
+## Filter errors
+
+When the API refuses a `filter` parameter, the error's `code` property names the cause. Different causes can share the same status code and `message`, so use `code` to tell them apart.
+
+```json
+{
+    "errors": [
+        {
+            "message": "Request not understood error, cannot list posts.",
+            "context": "Error parsing filter",
+            "type": "BadRequestError",
+            "code": "FILTER_SYNTAX"
+        }
+    ]
+}
+```
+
+| Code | Cause |
+| --- | --- |
+| `FILTER_NOT_TEXT` | The filter isn't text or a list of texts, for example a filter given as an object such as `filter[slug]=welcome`. |
+| `FILTER_SYNTAX` | The filter text doesn't parse. |
+| `FILTER_KEY_REFUSED` | The filter names a key the query doesn't allow you to filter by. |
+| `FILTER_UNSUPPORTED` | The filter parses but can't be turned into a query. |
+| `FILTER_VISIBILITY_INVALID` | A post or page `visibility` filter is invalid. |
+| `FILTER_SEGMENT_INVALID` | A segment statement in the filter is malformed. |
+| `FILTER_SEGMENT_NOT_FOUND` | The filter names a segment that doesn't exist. |
+| `FILTER_SEGMENTS_DISABLED` | The filter uses a segment, but segments aren't enabled. |
+| `FILTER_METAFIELD_INVALID` | A custom field clause in the filter is malformed. |
+| `FILTER_LINK_INVALID` | A link filter doesn't name both a post and a URL. |
+
+The segment, custom field and link codes only come from Admin API endpoints that accept those filters.
