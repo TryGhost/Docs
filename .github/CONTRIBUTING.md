@@ -19,14 +19,22 @@ The Ghost Foundation acknowledges that, except as explicitly described in this A
 
 This repository contains the Mintlify source for
 [docs.ghost.org](https://docs.ghost.org/). Local previews require a Node.js
-version supported by [`package.json`](../package.json). Enable pnpm through
-Corepack and install the repository dependencies:
+version supported by [`package.json`](../package.json). Node.js 25 and later
+no longer bundle Corepack, so install it with npm, then enable pnpm through it
+and install the repository dependencies:
 
 ```sh
+npm install -g corepack
 corepack enable pnpm
 pnpm install
 pnpm dev
 ```
+
+If npm reports `EEXIST`, an existing pnpm or Yarn executable is at the path the
+error names. Remove that pnpm or Yarn install (for an npm-installed one, run
+`npm uninstall -g pnpm` or `npm uninstall -g yarn`), or move the file away,
+then run the steps again. Corepack can provide Yarn for other projects with
+`corepack enable yarn`.
 
 The preview is available at `http://localhost:3000` by default.
 
