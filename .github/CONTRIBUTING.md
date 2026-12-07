@@ -30,8 +30,10 @@ pnpm install
 pnpm dev
 ```
 
-If npm reports `EEXIST` because pnpm or Yarn is already installed globally with
-npm, remove them with `npm uninstall -g pnpm yarn` and run the steps again.
+If npm reports `EEXIST`, pnpm or Yarn is already installed globally with npm.
+Uninstall only the package the error names, such as `npm uninstall -g pnpm`,
+and run the steps again. Corepack then provides that command; if you removed
+Yarn and other projects need it, run `corepack enable yarn`.
 
 The preview is available at `http://localhost:3000` by default.
 
