@@ -19,10 +19,12 @@ The Ghost Foundation acknowledges that, except as explicitly described in this A
 
 This repository contains the Mintlify source for
 [docs.ghost.org](https://docs.ghost.org/). Local previews require a Node.js
-version supported by [`package.json`](../package.json). Enable pnpm through
-Corepack and install the repository dependencies:
+version supported by [`package.json`](../package.json). Node.js 25 and later
+no longer bundle Corepack, so install it with npm, then enable pnpm through it
+and install the repository dependencies:
 
 ```sh
+npm install -g corepack
 corepack enable pnpm
 pnpm install
 pnpm dev

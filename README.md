@@ -7,9 +7,11 @@ This repository contains the official developer documentation for
 ## Local development
 
 Local previews require a Node.js version supported by [`package.json`](./package.json).
-Enable pnpm through Corepack and install the repository dependencies:
+Node.js 25 and later no longer bundle Corepack, so install it with npm, then
+enable pnpm through it and install the repository dependencies:
 
 ```sh
+npm install -g corepack
 corepack enable pnpm
 pnpm install
 pnpm dev

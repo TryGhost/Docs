@@ -10,13 +10,15 @@ This repository contains Ghost's Mintlify-powered developer documentation. See
   newest LTS release its Node.js rule in `renovate.json5` allows. That rule
   leaves out the versions the Mint CLI README excludes. When CI reports that
   `.nvmrc` pins an excluded version, update that rule.
-- Enable pnpm with `corepack enable pnpm`.
+- Node.js 25 and later no longer bundle Corepack. Install it with
+  `npm install -g corepack`, then enable pnpm with `corepack enable pnpm`.
 - Install the repository-local Mintlify CLI with `pnpm install`.
 
 ## Commands
 
 ```sh
 # Bootstrap pnpm
+npm install -g corepack
 corepack enable pnpm
 pnpm install
 
