@@ -17,6 +17,9 @@ pnpm install
 pnpm dev
 ```
 
+If npm reports `EEXIST` because pnpm or Yarn is already installed globally with
+npm, remove them with `npm uninstall -g pnpm yarn` and run the steps again.
+
 The preview is available at `http://localhost:3000` by default.
 
 ## Validation
