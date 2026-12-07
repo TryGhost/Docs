@@ -1,6 +1,6 @@
 ---
 title: "Supported Node Versions"
-description: Ghost supports Node.js v22 LTS and Node.js v24 LTS.
+description: Ghost supports Node.js v22 LTS, Node.js v24 LTS and Node.js v26 LTS.
 ---
 
 ***
@@ -12,9 +12,13 @@ description: Ghost supports Node.js v22 LTS and Node.js v24 LTS.
 | **22.x (Node v22 Jod LTS)**     | **Supported**   |
 | 23.x                            | Unsupported     |
 | **24.x (Node v24 Krypton LTS)** | **Supported**   |
-| 25.x and above                  | Unsupported     |
+| 25.x                            | Unsupported     |
+| **26.x (Node v26 LTS)**         | **Supported**   |
+| 27.x and above                  | Unsupported     |
 
 Ghost 6.77.0 and later require at least Node.js 22.23.5 or 24.22.3, the November 2026 security releases.
+
+Ghost 6.81.0 and later also support Node.js 26.13.1 and later. To install or update Ghost on Node.js 26, you need Ghost-CLI 1.35.0 or later, because earlier Ghost-CLI releases don't run on Node.js 26.
 
 We use the recommended version of Node.js in production on Ghost(Pro), which means it’s heavily tested and the Ghost core team actively fixes issues.
 
@@ -40,7 +44,7 @@ curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg 
 2. Create deb repository
 
 ```bash
-NODE_MAJOR=22 # Use a supported version (22 or 24)
+NODE_MAJOR=22 # Use a supported version (22, 24 or 26)
 echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_$NODE_MAJOR.x nodistro main" | sudo tee /etc/apt/sources.list.d/nodesource.list
 ```
 
@@ -108,3 +112,4 @@ If you want to run Ghost on the latest version of Node, you can, however, we can
 | 2026/09/02 | ≥6.63.0  | ^22.23.1 \|\| ^24.20.0               | Added Node 24                                                                                  |
 | 2026/11/06 | ≥6.76.0  | ^22.23.4 \|\| ^24.22.1               | Bumped Node 22 and Node 24 minimums to security releases                                       |
 | 2026/11/11 | ≥6.77.0  | ^22.23.5 \|\| ^24.22.3               | Bumped Node 22 and Node 24 minimums to security releases                                       |
+| 2026/12/03 | ≥6.81.0  | ^22.23.5 \|\| ^24.22.3 \|\| ^26.13.1 | Added Node 26, which requires Ghost-CLI 1.35.0 or later                                        |

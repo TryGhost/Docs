@@ -2,7 +2,7 @@
     "name": "@tryghost/docs",
     "private": true,
     "engines": {
-        "node": "^24.0.0"
+        "node": "^26.0.0"
     },
     "scripts": {
         "a11y": "mint a11y",
@@ -15,9 +15,9 @@
         "test:links": "mint broken-links --check-anchors --check-redirects --check-snippets --telemetry=false"
     },
     "devDependencies": {
-        "mint": "4.3.49",
-        "oxfmt": "0.78.0",
-        "oxlint": "1.93.0"
+        "mint": "4.3.134",
+        "oxfmt": "0.81.0",
+        "oxlint": "1.96.0"
     },
-    "packageManager": "pnpm@12.20.0+sha512.6ccc74997ccef4e67999788e18dbfbfa583e2a849668668db4707b6a8306662f47156e650232a985bd3ec24cf9364c1aa154d37e51ed7aac62c1cd1e3afc80c3"
+    "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
 }

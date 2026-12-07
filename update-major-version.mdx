@@ -50,7 +50,7 @@ You can run `ghost -v` to see what version of Ghost-CLI you have. For Ghost 6.0,
 
 Before updating to a new major version, you must update your site to the latest minor version and not be more than 2 majors behind.
 
-First, perform a  backup of your site: `ghost backup`
+First, perform a backup of your site: `ghost backup`
 
 Then, update to the latest minor version:
 
@@ -126,7 +126,7 @@ The two blocks to add are (exactly):
     proxy_pass https://ap.ghost.org;
 }
 
-location ~ /.well-known/(webfinger|nodeinfo) {
+location ~ /.well-known/(webfinger|nodeinfo|atproto-did) {
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_set_header X-Real-IP $remote_addr;
@@ -144,7 +144,7 @@ Then reload nginx with your new config
 sudo nginx -s reload
 ```
 
-If you want to fully self-host the ActivityPub service, or self-host the web analytics features, you'll need to try to try out the [docker compose preview](/install/docker).
+If you want to fully self-host the ActivityPub service, or self-host the web analytics features, you'll need to try out the [docker compose preview](/install/docker).
 
 ## Update to the latest major version
 
@@ -186,7 +186,7 @@ If something goes wrong, you can always revert to the previous stable version of
 ghost update --rollback
 ```
 
-If you’re still having trouble, start by searching the\*\*[Ghost forum](https://forum.ghost.org/)\*\*to see if your issue has come up before.
+If you’re still having trouble, start by searching the [Ghost forum](https://forum.ghost.org/) to see if your issue has come up before.
 
 ### Downgrade Node
 

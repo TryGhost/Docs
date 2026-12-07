@@ -1,5 +1,6 @@
 ---
 title: "Share"
+description: "Ghost includes a native share modal that lets readers share posts to social platforms, opened by linking to #/share in your theme."
 ---
 
 Ghost includes a native share modal that lets readers share posts to social platforms without any custom UI or JavaScript in your theme.
