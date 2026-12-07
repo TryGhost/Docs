@@ -31,24 +31,23 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --config.engine-strict=true
       - name: Check Node.js matches Mintlify
-        # The Mint CLI README states which Node.js versions Mintlify supports,
-        # such as "Node 25 is not supported" (older releases wrote "Node 25+").
-        # Renovate keeps .nvmrc and package.json engines on the newest LTS
-        # release below the limit in renovate.json5, so that limit must follow
-        # Mintlify's.
+        # The Mint CLI README names the Node.js versions Mintlify excludes,
+        # such as "Node 25 is not supported" or, in older releases,
+        # "Node 25+ is not supported". Renovate moves .nvmrc and package.json
+        # engines to the newest Node.js LTS release that the Node.js rule in
+        # renovate.json5 allows, so that rule must leave out those versions.
         run: |
-          limit=$(grep -oP 'Node \K[0-9]+(?=\+? is not supported)' node_modules/mint/README.md) || {
+          excluded=$(grep -oP 'Node \K[0-9]+\+?(?= is not supported)' node_modules/mint/README.md) || {
             echo "::error::Mintlify changed how the Mint CLI README states its supported Node.js versions. Check it, then update .nvmrc, package.json engines, the Node.js rule in renovate.json5, and this check."
             exit 1
           }
-          if ! grep -q "allowedVersions: \"<$limit\"" renovate.json5; then
-            echo "::error::Mintlify now says Node.js $limit is not supported. Set allowedVersions in the Node.js rule in renovate.json5 to \"<$limit\"; Renovate then moves .nvmrc and package.json engines to the newest Node.js LTS release below $limit."
-            exit 1
-          fi
-          if (( $(cut -d. -f1 .nvmrc) >= limit )); then
-            echo "::error::.nvmrc pins Node.js $(<.nvmrc), but Mintlify does not support Node.js $limit+."
-            exit 1
-          fi
+          major=$(cut -d. -f1 .nvmrc)
+          for version in $excluded; do
+            if [[ $version == "$major" || ( $version == *+ && major -ge ${version%+} ) ]]; then
+              echo "::error::.nvmrc pins Node.js $(<.nvmrc), but Mintlify does not support Node.js $version. Leave it out of allowedVersions in the Node.js rule in renovate.json5, and set .nvmrc and package.json engines to the newest Node.js LTS release Mintlify supports."
+              exit 1
+            fi
+          done
       - name: Validate documentation
         run: pnpm test:validate
       - name: Check links

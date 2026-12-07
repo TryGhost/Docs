@@ -6,9 +6,10 @@ This repository contains Ghost's Mintlify-powered developer documentation. See
 ## Tooling
 
 - Use the Node.js version in `.nvmrc`: the newest LTS release Mintlify
-  supports. Renovate keeps `.nvmrc` and `engines` in `package.json` below the
-  limit in its Node.js rule in `renovate.json5`. When CI reports that
-  Mintlify's limit changed, update that rule.
+  supports. Renovate keeps `.nvmrc` and `engines` in `package.json` on the
+  newest LTS release its Node.js rule in `renovate.json5` allows. That rule
+  leaves out the versions the Mint CLI README excludes. When CI reports that
+  `.nvmrc` pins an excluded version, update that rule.
 - Enable pnpm with `corepack enable pnpm`.
 - Install the repository-local Mintlify CLI with `pnpm install`.
 
