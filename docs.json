@@ -691,6 +691,202 @@
     {
       "source": "/v1/docs/supported-node-versions",
       "destination": "/faq/node-versions"
+    },
+    {
+      "source": "/installation/mac",
+      "destination": "/install/local"
+    },
+    {
+      "source": "/installation/windows",
+      "destination": "/install/local"
+    },
+    {
+      "source": "/admin-api/pages/updating-a-page",
+      "destination": "/admin-api/pages/overview"
+    },
+    {
+      "source": "/admin-api/pages/creating-a-page",
+      "destination": "/admin-api/pages/overview"
+    },
+    {
+      "source": "/admin-api/pages/deleting-a-page",
+      "destination": "/admin-api/pages/overview"
+    },
+    {
+      "source": "/admin-api/posts/sending-a-post-via-email",
+      "destination": "/admin-api/posts/sending-a-post"
+    },
+    {
+      "source": "/admin-api/themes/upload",
+      "destination": "/admin-api/themes/uploading-a-theme"
+    },
+    {
+      "source": "/admin-api/overview",
+      "destination": "/admin-api"
+    },
+    {
+      "source": "/admin-api/resources/posts",
+      "destination": "/admin-api/posts/overview"
+    },
+    {
+      "source": "/admin-api/authentication",
+      "destination": "/admin-api#authentication"
+    },
+    {
+      "source": "/admin-api/token-authentication",
+      "destination": "/admin-api#token-authentication"
+    },
+    {
+      "source": "/docs/admin-api",
+      "destination": "/admin-api"
+    },
+    {
+      "source": "/docs/content-api",
+      "destination": "/content-api"
+    },
+    {
+      "source": "/content-api/javascript/sdk",
+      "destination": "/content-api/javascript#javascript-sdk"
+    },
+    {
+      "source": "/api/javascript/sdk",
+      "destination": "/content-api/javascript#javascript-sdk"
+    },
+    {
+      "source": "/content-api/javascript/filtering",
+      "destination": "/content-api/javascript#filtering"
+    },
+    {
+      "source": "/concepts/introduction",
+      "destination": "/introduction"
+    },
+    {
+      "source": "/concepts/features",
+      "destination": "/introduction#features"
+    },
+    {
+      "source": "/concepts/core",
+      "destination": "/architecture#ghost-core"
+    },
+    {
+      "source": "/concepts/front-end",
+      "destination": "/architecture#front-end"
+    },
+    {
+      "source": "/concepts/posts",
+      "destination": "/publishing"
+    },
+    {
+      "source": "/concepts/pages",
+      "destination": "/publishing#pages"
+    },
+    {
+      "source": "/concepts/users",
+      "destination": "/staff"
+    },
+    {
+      "source": "/staff-users",
+      "destination": "/staff"
+    },
+    {
+      "source": "/concepts/contributing",
+      "destination": "/contributing"
+    },
+    {
+      "source": "/concepts/vulnerabilities",
+      "destination": "/security#reporting-vulnerabilities"
+    },
+    {
+      "source": "/themes/helpers/asset",
+      "destination": "/themes/helpers/utility/asset"
+    },
+    {
+      "source": "/themes/helpers/meta_data",
+      "destination": "/themes/helpers/data/meta_data"
+    },
+    {
+      "source": "/themes/helpers/config",
+      "destination": "/themes/helpers/data/config"
+    },
+    {
+      "source": "/themes/helpers/ghost_head_foot",
+      "destination": "/themes/helpers/utility/ghost_head_foot"
+    },
+    {
+      "source": "/themes/helpers/link_class",
+      "destination": "/themes/helpers/utility/link_class"
+    },
+    {
+      "source": "/themes/helpers/reading_time",
+      "destination": "/themes/helpers/utility/reading_time"
+    },
+    {
+      "source": "/api/handlebars-themes/routing",
+      "destination": "/themes/routing"
+    },
+    {
+      "source": "/content-api/handlebars-themes/routing/taxonomies",
+      "destination": "/themes/routing#taxonomies"
+    },
+    {
+      "source": "/docs/redirects",
+      "destination": "/themes/routing#redirects"
+    },
+    {
+      "source": "/api/handlebars-themes/helpers/translate",
+      "destination": "/themes/helpers/utility/translate"
+    },
+    {
+      "source": "/api/handlebars-themes/helpers/tags",
+      "destination": "/themes/helpers/data/tags"
+    },
+    {
+      "source": "/api/handlebars-themes/context/page",
+      "destination": "/themes/contexts/page"
+    },
+    {
+      "source": "/cli",
+      "destination": "/ghost-cli"
+    },
+    {
+      "source": "/api/ghost-cli/install",
+      "destination": "/ghost-cli#ghost-install"
+    },
+    {
+      "source": "/api/ghost-cli/update",
+      "destination": "/ghost-cli#ghost-update"
+    },
+    {
+      "source": "/api/ghost-cli/knowledgebase",
+      "destination": "/ghost-cli#knowledgebase"
+    },
+    {
+      "source": "/content-api/ghost-cli/config",
+      "destination": "/ghost-cli#ghost-config"
+    },
+    {
+      "source": "/content-api/ghost-cli/log",
+      "destination": "/ghost-cli#ghost-log"
+    },
+    {
+      "source": "/v1.0.0/docs/how-to-upgrade-ghost",
+      "destination": "/update"
+    },
+    {
+      "source": "/v0.11.9/docs/how-to-upgrade-ghost",
+      "destination": "/faq/update-0x"
+    },
+    {
+      "source": "/v0.11/docs/how-to-upgrade-ghost",
+      "destination": "/faq/update-0x"
+    },
+    {
+      "source": "/v0.11.9/docs/configuring-ghost",
+      "destination": "/config"
+    },
+    {
+      "source": "/v0.11.9/docs/supported-node-versions",
+      "destination": "/faq/node-versions"
     }
   ]
 }
