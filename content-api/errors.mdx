@@ -45,7 +45,7 @@ When the API refuses a `filter` parameter, the error's `code` property names the
 
 | Code | Status | Cause |
 | --- | --- | --- |
-| `FILTER_SYNTAX` | 400 | The filter text doesn't parse. A filter given as an object, such as `filter[slug]=welcome`, and a repeated `filter` parameter with an empty value are refused this way too. |
+| `FILTER_SYNTAX` | 400 | The filter text doesn't parse. A repeated `filter` parameter with an empty value is refused this way too. |
 | `FILTER_KEY_REFUSED` | 400 | The filter names a key the endpoint doesn't allow you to filter by. |
 | `FILTER_UNSUPPORTED` | 400 | The filter parses but can't be turned into a query. |
 | `FILTER_METAFIELD_INVALID` | 400 | A custom field clause in a members filter is malformed. |
