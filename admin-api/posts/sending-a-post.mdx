@@ -22,6 +22,9 @@ Posts are sent by email if and only if an active newsletter is provided.
 }
 ```
 </RequestExample>
+<Note>
+    Note: The [create API](/admin-api/posts/creating-a-post) does not support the `newsletter` query parameter. You must first create a draft post, and then schedule or publish it as shown above.
+</Note>
 When a post has been sent by email, the post object will contain the related `newsletter` and `email` objects. If the related email object has a `status` of `failed`, sending can be retried by reverting the post’s status to `draft` and then republishing the post.
 <ResponseExample>
 ```json
