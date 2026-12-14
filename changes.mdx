@@ -80,7 +80,7 @@ You can generate a Content API key and check your API url in the Custom Integrat
 
 #### Themes
 
-Themes can be validated against 5.x in [GScan](https://gscan.ghost.org).
+Themes can be validated against 5.x in [GScan](/themes/gscan/).
 
 - Card assets will now be included by default, including bookmark and gallery cards. ([docs](/themes/helpers/data/config/))
 - Previously deprecated features have been removed: `@blog`, single authors.
@@ -215,7 +215,7 @@ Members functionality is no longer considered beta and is always enabled. The fo
 - The Apps beta concept has been removed. Use the Core APIs & [integrations](https://ghost.org/integrations/) instead.
 - Themes using [GhostHunter](https://github.com/jamalneufeld/ghostHunter) must upgrade to [GhostHunter 0.6.0](https://github.com/jamalneufeld/ghostHunter#ghosthunter-v060).
 - Themes using `ghost.url.api()` must upgrade to the [Content API client library](/content-api/javascript/).
-- Themes may be missing CSS for editor cards added in 2.x. Use [GScan](https://gscan.ghost.org/) to make sure your theme is fully 3.0 compatible.
+- Themes may be missing CSS for editor cards added in 2.x. Use [GScan](/themes/gscan/) to make sure your theme is fully 3.0 compatible.
 - Themes must replace `{{author}}` for either `{{#primary_author}}` or `{{authors}}`.
 - New `/v3/` (stable) and `/canary/` (experimental) API versions have been added.
 - The `/v2/` (maintenance) endpoints will not receive any further changes.
@@ -242,7 +242,7 @@ Members functionality is no longer considered beta and is always enabled. The fo
 - Themes: `{{#get "users"}}` should be replaced with `{{#get "authors"}}`
 - Themes: multiple authors are now supported, swap uses of author for either `{{#primary_author}}` or `{{authors}}`.
 - Themes: can now define which version of the API they want to use by adding `"engines": {"ghost-api": "vX"}}` to the `package.json` file.
-- Themes: there are many minor deprecations and warnings, e.g. `@blog` has been renamed to `@site`, use [GScan](https://gscan.ghost.org) to make sure your theme is fully 2.0 compatible.
+- Themes: there are many minor deprecations and warnings, e.g. `@blog` has been renamed to `@site`, use [GScan](/themes/gscan/) to make sure your theme is fully 2.0 compatible.
 - v2 Content\+Admin API has split `/posts/` & `/pages/` endpoints, instead of just `/posts/`.
 - v2 Content API has an `/authors/` endpoint instead of `/users/`.
 - v2 Admin API `/posts/` and `/pages/` automatically include tags and authors without needing `?includes=`.
@@ -254,4 +254,4 @@ Members functionality is no longer considered beta and is always enabled. The fo
 - See [announcement post](https://ghost.org/changelog/1-0/) and [developer details](https://ghost.org/changelog/ghost-1-0-0/) for full information on what we changed in 1.0.
 - v0.1 Public API `/shared/ghost-url.min.js` util has been moved and renamed to `/public/ghost-sdk.min.js`
 - Ghost 0.11.x exports don’t include `clients` and `trusted_domains` so these aren’t imported to your new site - you’ll need to update any scripts with a new `client_id` and `client_secret` from your 1.0 install.
-- Themes: Many image fields were renamed, use [GScan](https://gscan.ghost.org) to make sure your theme is 1.0 compatible.
+- Themes: Many image fields were renamed, use [GScan](/themes/gscan/) to make sure your theme is 1.0 compatible.
