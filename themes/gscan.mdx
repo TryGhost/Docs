@@ -16,6 +16,8 @@ GScan is used in two ways:
 
 ### Command line
 
+The GScan command line tool requires Node.js 22 (22.17 or later), 24 or 26.
+
 Run GScan without installing it using `npx`:
 
 ```bash
@@ -52,5 +54,9 @@ gscan -z /path/to/download/theme.zip
 For example, to check a theme zip file for compatibility with Ghost 5.x:
 
 ```bash
-gscan -z /path/to/download/theme.zip --v5
+npx gscan -z /path/to/download/theme.zip --v5
 ```
+
+### Using GScan in CI
+
+GScan exits with code `1` when it finds any errors, and `0` otherwise. Warnings and recommendations don't cause a failure, so you can add GScan to a CI pipeline or test script to block a release when a theme has errors.
