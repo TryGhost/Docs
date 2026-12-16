@@ -3,9 +3,9 @@
     extends: ["local>TryGhost/renovate-config"],
     packageRules: [
         {
-            description: "Keep .nvmrc and engines on the newest Node.js LTS release Mintlify supports. CI checks that this limit matches the Mint CLI README",
+            description: "Keep .nvmrc and engines on the newest Node.js LTS release Mintlify supports. Leave out each version the Mint CLI README excludes; CI fails when .nvmrc pins one",
             matchDatasources: ["node-version"],
-            allowedVersions: "<25",
+            allowedVersions: "<25 || >=26",
             groupName: "Node.js",
             automerge: true,
         },

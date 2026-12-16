@@ -6,7 +6,7 @@ To send a post by email, the `newsletter` query parameter must be passed when pu
 
 To find a newsletter’s `slug`, browse the [newsletters endpoint](/admin-api/newsletters/overview).
 
-Optionally, a filter can be provided to send the email to a subset of members subscribed to the newsletter by passing the `email_segment` query parameter containing a valid NQL filter for members. Commonly used values are `status:free` (all free members), `status:-free` (all paid members) and `all`. If `email_segment` is not specified, the default is `all` (no additional filtering applied).
+Optionally, a filter can be provided to send the email to a subset of members subscribed to the newsletter by passing the `email_segment` query parameter containing a valid NQL filter for members. Commonly used values are `status:free` (all free members), `status:-free` (all paid members) and `all`. If `email_segment` is not specified, the default is `all` (no additional filtering applied). The filter can also name [segments](/admin-api/segments/overview#sending-a-post-to-segments), as in `segment:vip` to send to a segment’s members, or `segment:-vip` to leave them out.
 
 Posts are sent by email if and only if an active newsletter is provided.
 <RequestExample>
