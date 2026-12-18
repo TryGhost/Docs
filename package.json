@@ -15,7 +15,7 @@
         "test:links": "mint broken-links --check-anchors --check-redirects --check-snippets --telemetry=false"
     },
     "devDependencies": {
-        "mint": "4.3.171",
+        "mint": "4.3.174",
         "oxfmt": "0.82.0",
         "oxlint": "1.97.0"
     },
