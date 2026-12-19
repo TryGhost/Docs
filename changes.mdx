@@ -17,6 +17,20 @@ The best time to do a [major version](/faq/major-versions-lts) update is shortly
 
 This is when any bugs or unexpected compatibility issues have been resolved but the [team & community](https://forum.ghost.org) are still context loaded about the changes. The longer you hold off, the bigger the gap becomes between the software you are using and the latest version.
 
+## Ghost 7.0
+
+Ghost 7.0 changes how self-hosted Ghost is installed and run. Ghost 7 ships only as Docker images and no longer supports Ghost-CLI.
+
+#### Docker replaces Ghost-CLI
+
+- Ghost 7.0 is only available as a Docker image. The `ghost` package is no longer published to npm.
+- Ghost-CLI doesn't support Ghost 7.0. Ghost-CLI continues to install and manage Ghost 6.x and older sites.
+
+#### Supported Node versions
+
+- Ghost 7.0 is only compatible with Node.js v26 (26.15.0 or later)
+- Support for Node.js v22 and Node.js v24 has been dropped
+
 ## Ghost 6.0
 
 Most changes in Ghost 6.0 are non-breaking cleanup, with the most notable exception being the removal of `?limit=all` support from all API endpoints.
