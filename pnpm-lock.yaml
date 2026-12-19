@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       mint:
-        specifier: 4.3.176
-        version: 4.3.176
+        specifier: 4.3.178
+        version: 4.3.178
       oxfmt:
         specifier: 0.82.0
         version: 0.82.0
@@ -473,13 +473,13 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@mintlify/cli@4.1.176':
-    resolution: {integrity: sha512-2BP37RUa8xgVDAlB1uNyHmzll+KHRCzDE7fSI9bWz1bABGHK8hqIIcHQpzi67l8e1pcLCiBDwxw916r7yeR60w==}
+  '@mintlify/cli@4.1.178':
+    resolution: {integrity: sha512-oDth6hXYdzUMhGpbvOEdKiI4uJzwVZeEKA/6P8xM2PCZPJKRYQlPucWQkQtXpmaTqUSQkJkB2+zlmE3BepHxHA==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  '@mintlify/package-builder@0.0.264':
-    resolution: {integrity: sha512-S84jFt+UvumoyASPVk9wdsZhMUzbi/zWDRl8d2DVBAymANkoSvCZcPRe6fSdArzPDQTu0oIQIjYlyzX+bES8iw==}
+  '@mintlify/package-builder@0.0.266':
+    resolution: {integrity: sha512-urdfNDb8CkrSlQtkWxso261bV7rFHWCL7f7DGpon3NfiJX53wV7wdJ6dN54AAQ4OkSZ1GN1/KkSO8dGVZrPMvw==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -938,8 +938,8 @@ packages:
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
 
-  mint@4.3.176:
-    resolution: {integrity: sha512-IJbDHEcd//YMM5U1mkUZUIZMCDcdsiFkjut50E71DYZWC0uGF1d9z/j3BPMdYBc/QZ2hQ5FOjw1LVJJiLv25sg==}
+  mint@4.3.178:
+    resolution: {integrity: sha512-eW092OIJInLhknPWsnWDv/dkfmWH+iFqlDP+FoXBll3PIo4lmufjb9lhDdN+W/hEUbraI5w04cHwZDpbe5fMPA==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -1232,16 +1232,16 @@ snapshots:
   '@img/sharp-win32-x64@0.33.5':
     optional: true
 
-  '@mintlify/cli@4.1.176':
+  '@mintlify/cli@4.1.178':
     dependencies:
       sharp: 0.33.5
     optionalDependencies:
-      '@mintlify/package-builder': 0.0.264
+      '@mintlify/package-builder': 0.0.266
       '@parcel/watcher': 2.5.1
       fsevents: 2.3.3
       keytar: 7.9.0
 
-  '@mintlify/package-builder@0.0.264':
+  '@mintlify/package-builder@0.0.266':
     dependencies:
       entities: 7.0.1
       esbuild: 0.25.12
@@ -1580,9 +1580,9 @@ snapshots:
   minimist@1.2.8:
     optional: true
 
-  mint@4.3.176:
+  mint@4.3.178:
     dependencies:
-      '@mintlify/cli': 4.1.176
+      '@mintlify/cli': 4.1.178
 
   mkdirp-classic@0.5.3:
     optional: true
