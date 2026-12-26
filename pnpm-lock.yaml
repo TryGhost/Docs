@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       mint:
-        specifier: 4.3.204
-        version: 4.3.204
+        specifier: 4.3.205
+        version: 4.3.205
       oxfmt:
         specifier: 0.83.0
         version: 0.83.0
@@ -473,8 +473,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@mintlify/cli@4.1.204':
-    resolution: {integrity: sha512-BiYp6tjvWHs11hzzdyD9wqVf1SZeACWfwHlM8b7zmidyGcN6mL164cwkm99NkQMhpgu20i5QrqAUcvfATJ0miA==}
+  '@mintlify/cli@4.1.205':
+    resolution: {integrity: sha512-QzZqiEKN2iRTaxRqRq7DrmQl//Wzc6fr/mA7yld7oVUSO34vG7+2h7XxfsPfXBxmFGo0Bu7IuMtEsbQB6z55mA==}
     engines: {node: '>=22.20.0'}
     hasBin: true
 
@@ -938,8 +938,8 @@ packages:
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
 
-  mint@4.3.204:
-    resolution: {integrity: sha512-7flPfain8guT8HmLTXgIvwW55PD5Az+2xE5fwA0o0v64FN0TMAs2t9+EjqkxVPxQ3xxhpJA/BmN7uLfoMtQ14Q==}
+  mint@4.3.205:
+    resolution: {integrity: sha512-f4vXlYam4tFuqANZ8sT6mYT7pNTfEsQ6Y5Nog6XuVMvfqMMGRxHC3h74wbXEb39mxX/lsYxC8PpFEqepqXdupQ==}
     engines: {node: '>=22.20.0'}
     hasBin: true
 
@@ -1232,7 +1232,7 @@ snapshots:
   '@img/sharp-win32-x64@0.33.5':
     optional: true
 
-  '@mintlify/cli@4.1.204':
+  '@mintlify/cli@4.1.205':
     dependencies:
       sharp: 0.33.5
     optionalDependencies:
@@ -1580,9 +1580,9 @@ snapshots:
   minimist@1.2.8:
     optional: true
 
-  mint@4.3.204:
+  mint@4.3.205:
     dependencies:
-      '@mintlify/cli': 4.1.204
+      '@mintlify/cli': 4.1.205
 
   mkdirp-classic@0.5.3:
     optional: true
