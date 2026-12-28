@@ -15,6 +15,13 @@ Configuring webhooks can be done through the Ghost Admin user interface under `S
 
 If the server responds with 2xx HTTP response, the delivery is considered successful. Anything else is considered a failure of some kind, and anything returned in the body of the response will be discarded.
 
+### Testing webhooks locally
+
+During development, you can test Ghost webhooks in two ways:
+
+- **Inspect payloads without a server:** Generate a temporary HTTPS endpoint with [Hookdeck Inspect](https://inspect.hookdeck.com) or [Webhook.site](https://webhook.site) to view incoming request headers and JSON payloads.
+- **Forward webhooks to localhost:** Expose your local server with a tunnel such as [ngrok](https://ngrok.com/) (`ngrok http 3000`) or the [Hookdeck CLI](https://hookdeck.com/docs/cli) (`hookdeck listen 3000 ghost --path /webhooks/ghost`, then paste the `Requests to` HTTPS URL printed by the CLI into Ghost Admin's **Target URL** field).
+
 ## Available events
 
 Currently Ghost has support for below events on which webhook can be setup:
