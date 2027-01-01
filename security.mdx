@@ -24,6 +24,8 @@ Ghost can be configured to send two-factor authentication codes by email on all 
 
 User login attempts and password reset requests are all limited to 5 per hour per IP address.
 
+Staff login attempts for a single email address are also limited to 10 per hour, counted across all IP addresses. A successful login or password reset clears the count for that email address. Self-hosted sites can change this limit with the `spam.user_login_email` [config option](/config/#spam).
+
 #### Automatic SSL
 
 Ghost’s CLI tool automatically configures SSL certificates for all new Ghost installs with Let’s Encrypt by default.
