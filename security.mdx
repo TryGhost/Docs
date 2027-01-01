@@ -89,6 +89,7 @@ We’re always interested in hearing about any reproducible vulnerability that a
 * [Privilege escalation](#privilege-escalation-attacks) as result of trusted users publishing arbitrary JavaScript[1](#privilege-escalation-attacks)
 * HTTP sniffing or HTTP tampering exploits
 * Open API endpoints serving public data
+* [Comments on gated posts](#comments-on-gated-posts) being readable by visitors who can't access the post
 * Ghost version number disclosure
 * Brute force, DoS, DDoS, phishing, text injection, or social engineering attacks.
 * Output from automated scans
@@ -108,6 +109,14 @@ If you are concerned that trusted users you invite to create your site will act 
 Anyone concerned about the security of their Ghost install should read our [hardening guide](/hosting/#server-hardening).
 
 We take any attack vector where an untrusted user is able to inject malicious content very seriously and welcome any and all reports.
+
+#### Comments on gated posts
+
+Comments are public by design. When comments are enabled, anyone can read the comments on any post through the members comments API, including posts limited to members, paid members or specific tiers. This is an intentional product decision, not a vulnerability.
+
+Post access controls who can read the full post content and who can comment, reply or react. Only members with access to a post can take part in its comments.
+
+When private site mode is on, Ghost only returns comments to visitors who have entered the site password.
 
 ### How reports are handled
 
