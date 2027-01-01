@@ -20,3 +20,20 @@ It is recommended that you add a page rule which turns off some RocketLoader, mi
 </Frame>
 
 This solution is for developers who are maintaining a self-hosted instance of Ghost. If you’re on Ghost(Pro) both nginx and Cloudflare are configured as standard and you don’t need to do anything.
+
+## Challenging member signups
+
+You can add a Cloudflare WAF rule that challenges member signup and sign-in requests to stop bots. Portal and `data-members-form` signup forms handle managed, JavaScript and interactive challenges on these endpoints:
+
+- `/members/api/integrity-token/`
+- `/members/api/send-magic-link/`
+
+When Cloudflare challenges one of these requests, Portal loads the challenged URL in a same-origin frame. The frame stays hidden unless the visitor has to interact with the challenge. Once the challenge is solved, Portal retries the request.
+
+The frame loads the URL with a `GET` request, so the rule must match the endpoint paths and not only `POST` requests. For example:
+
+```txt
+http.request.uri.path in {"/members/api/send-magic-link/" "/members/api/integrity-token/"}
+```
+
+The clearance lasts as long as the zone's Challenge Passage setting (30 minutes by default). If a visitor closes the challenge, or Cloudflare blocks or rate limits the request, Portal shows "Unable to verify your request, please try again".
